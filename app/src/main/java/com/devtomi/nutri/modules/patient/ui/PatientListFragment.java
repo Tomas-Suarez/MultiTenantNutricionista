@@ -1,38 +1,120 @@
 package com.devtomi.nutri.modules.patient.ui;
 
-import androidx.lifecycle.ViewModelProvider;
-
 import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
+import com.devtomi.nutri.databinding.FragmentPatientListBinding;
+import com.devtomi.nutri.modules.patient.dto.response.PatientResponse;
 
-import com.devtomi.nutri.R;
+import java.util.ArrayList;
+import java.util.List;
+
+import static com.devtomi.nutri.shared.constants.PaginationConstants.DEFAULT_PAGE;
+import static com.devtomi.nutri.shared.constants.PaginationConstants.DEFAULT_SIZE;
 
 public class PatientListFragment extends Fragment {
 
-    private PatientListViewModel mViewModel;
+    private static final int SCROLL_THRESHOLD = 2;
+    private PatientListViewModel patientListViewModel;
+    private PatientAdapter patientAdapter;
+    private FragmentPatientListBinding binding;
 
-    public static PatientListFragment newInstance() {
-        return new PatientListFragment();
-    }
-
+    @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
-        return inflater.inflate(R.layout.fragment_patient_list, container, false);
+        binding = FragmentPatientListBinding.inflate(inflater, container, false);
+        return binding.getRoot();
     }
 
     @Override
-    public void onActivityCreated(@Nullable Bundle savedInstanceState) {
-        super.onActivityCreated(savedInstanceState);
-        mViewModel = new ViewModelProvider(this).get(PatientListViewModel.class);
-        // TODO: Use the ViewModel
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+
+        patientListViewModel = new ViewModelProvider(this).get(PatientListViewModel.class);
+
+        setupRecyclerView();
+        configObservers();
+
+        patientListViewModel.getListPatients(DEFAULT_PAGE);
     }
 
+    private void setupRecyclerView() {
+        patientAdapter = new PatientAdapter();
+
+        binding.rvListPatients.setLayoutManager(new LinearLayoutManager(requireContext()));
+        binding.rvListPatients.setAdapter(patientAdapter);
+
+        binding.rvListPatients.addOnScrollListener(new RecyclerView.OnScrollListener() {
+            @Override
+            public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
+                super.onScrolled(recyclerView, dx, dy);
+
+                if(dy <= 0){
+                    return;
+                }
+
+                LinearLayoutManager layoutManager =
+                        (LinearLayoutManager) recyclerView.getLayoutManager();
+
+                if (layoutManager == null) {
+                    return;
+                }
+
+                int lastVisibleItem = layoutManager.findLastVisibleItemPosition();
+                int totalItems = layoutManager.getItemCount();
+
+                if (lastVisibleItem >= totalItems - SCROLL_THRESHOLD) {
+                    patientListViewModel.loadNextPage();
+                }
+            }
+        });
+    }
+
+    private void configObservers() {
+        patientListViewModel.getPatients().observe(getViewLifecycleOwner(), patients -> {
+            if (patients == null) {
+                return;
+            }
+
+            int currentSize = patientAdapter.getItemCount();
+
+            if (currentSize == 0) {
+                patientAdapter.setPatients(patients);
+                return;
+            }
+
+            if (patients.size() > currentSize) {
+                List<PatientResponse> newPatients = new ArrayList<>(
+                        patients.subList(currentSize, patients.size())
+                );
+                patientAdapter.addPatients(newPatients);
+                return;
+            }
+
+            patientAdapter.setPatients(patients);
+        });
+
+        patientListViewModel.getErrorResult().observe(getViewLifecycleOwner(), message -> {
+            if (message != null && !message.isEmpty()) {
+                Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
+    }
 }

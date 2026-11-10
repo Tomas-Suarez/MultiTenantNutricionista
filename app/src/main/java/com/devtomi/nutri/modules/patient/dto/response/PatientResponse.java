@@ -1,5 +1,7 @@
 package com.devtomi.nutri.modules.patient.dto.response;
 
+import com.devtomi.nutri.modules.patient.Enum.EInvitationStatus;
+
 import java.util.List;
 
 public class PatientResponse {
@@ -11,7 +13,7 @@ public class PatientResponse {
     private String gender;
     private Double initialWeight;
     private Double heightCm;
-    private String invitationStatus;
+    private EInvitationStatus invitationStatus;
     private String userId;
     private GoalResponse goal;
     private List<PathologyResponse> pathologyList;
@@ -78,11 +80,11 @@ public class PatientResponse {
         this.heightCm = heightCm;
     }
 
-    public String getInvitationStatus() {
+    public EInvitationStatus getInvitationStatus() {
         return invitationStatus;
     }
 
-    public void setInvitationStatus(String invitationStatus) {
+    public void setInvitationStatus(EInvitationStatus invitationStatus) {
         this.invitationStatus = invitationStatus;
     }
 

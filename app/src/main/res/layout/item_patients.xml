@@ -11,6 +11,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="#FFFFFF"
         android:padding="16dp">
 
         <TextView
@@ -39,25 +40,16 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
+            android:layout_marginTop="16dp"
             android:layout_marginEnd="8dp"
             android:fontFamily="sans-serif-black"
             android:textColor="@color/black"
             android:textSize="16sp"
             app:layout_constraintEnd_toStartOf="@+id/btnInvite"
+            app:layout_constraintHorizontal_bias="0.0"
             app:layout_constraintStart_toEndOf="@+id/textView6"
             app:layout_constraintTop_toTopOf="@+id/textView6"
             tools:text="Tomas Suarez" />
-
-        <TextView
-            android:id="@+id/tvIdPatient"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:textColor="#757575"
-            android:textSize="13sp"
-            app:layout_constraintEnd_toEndOf="@+id/tvFullName"
-            app:layout_constraintStart_toStartOf="@+id/tvFullName"
-            app:layout_constraintTop_toBottomOf="@+id/tvFullName"
-            tools:text="ASDASD-ASSA-SS" />
 
         <Button
             android:id="@+id/btnInvite"
@@ -65,6 +57,7 @@
             android:layout_width="wrap_content"
             android:layout_height="36dp"
             android:layout_marginEnd="4dp"
+            android:background="#DFB7E6"
             android:insetTop="0dp"
             android:insetBottom="0dp"
             android:paddingHorizontal="12dp"
@@ -76,8 +69,8 @@
 
         <ImageButton
             android:id="@+id/imgBtnMore"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="26dp"
+            android:layout_height="25dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Más opciones"
             app:layout_constraintBottom_toBottomOf="@+id/btnInvite"
@@ -191,6 +184,7 @@
             style="@style/Widget.MaterialComponents.Button.TextButton"
             android:layout_width="wrap_content"
             android:layout_height="36dp"
+            android:background="#A6F4B2"
             android:insetTop="0dp"
             android:insetBottom="0dp"
             android:text="Ver ficha >"
