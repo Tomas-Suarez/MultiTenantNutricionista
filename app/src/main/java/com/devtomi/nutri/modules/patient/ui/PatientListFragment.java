@@ -20,7 +20,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static com.devtomi.nutri.shared.constants.PaginationConstants.DEFAULT_PAGE;
-import static com.devtomi.nutri.shared.constants.PaginationConstants.DEFAULT_SIZE;
 
 public class PatientListFragment extends Fragment {
 
