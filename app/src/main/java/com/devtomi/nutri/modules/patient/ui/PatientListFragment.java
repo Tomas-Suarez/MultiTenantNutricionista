@@ -10,9 +10,11 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.devtomi.nutri.R;
 import com.devtomi.nutri.databinding.FragmentPatientListBinding;
 import com.devtomi.nutri.modules.patient.dto.response.PatientResponse;
 
@@ -44,8 +46,15 @@ public class PatientListFragment extends Fragment {
 
         setupRecyclerView();
         configObservers();
+        setupListeners();
 
         patientListViewModel.getListPatients(DEFAULT_PAGE);
+    }
+
+    private void setupListeners(){
+        binding.btnNewPatient.setOnClickListener(v-> {
+            Navigation.findNavController(v).navigate(R.id.action_patientListFragment_to_addNewPatientFragment);
+        });
     }
 
     private void setupRecyclerView() {

@@ -42,6 +42,7 @@
                     android:layout_marginStart="8dp"
                     android:fontFamily="sans-serif-black"
                     android:text="Datos personales"
+                    android:textColor="#000000"
                     app:layout_constraintBottom_toBottomOf="@+id/imageView5"
                     app:layout_constraintStart_toEndOf="@+id/imageView5"
                     app:layout_constraintTop_toTopOf="@+id/imageView5" />
@@ -52,17 +53,19 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:text="Nombre"
+                    android:textColor="#000000"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/imageView5" />
 
                 <EditText
-                    android:id="@+id/editTextText2"
+                    android:id="@+id/etName"
                     android:layout_width="0dp"
                     android:layout_height="44dp"
                     android:layout_marginTop="4dp"
                     android:ems="10"
                     android:hint="Ej. Juan"
                     android:inputType="textPersonName"
+                    android:textColor="#000000"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/textView13" />
@@ -73,17 +76,19 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:text="Apellido"
+                    android:textColor="#000000"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/editTextText2" />
+                    app:layout_constraintTop_toBottomOf="@+id/etName" />
 
                 <EditText
-                    android:id="@+id/editTextText3"
+                    android:id="@+id/etLastname"
                     android:layout_width="0dp"
                     android:layout_height="44dp"
                     android:layout_marginTop="4dp"
                     android:ems="10"
                     android:hint="Ej. Pérez"
                     android:inputType="textPersonName"
+                    android:textColor="#000000"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/textView14" />
@@ -94,17 +99,19 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:text="Número de teléfono"
+                    android:textColor="#000000"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/editTextText3" />
+                    app:layout_constraintTop_toBottomOf="@+id/etLastname" />
 
                 <EditText
-                    android:id="@+id/editTextPhone"
+                    android:id="@+id/etPhone"
                     android:layout_width="0dp"
                     android:layout_height="44dp"
                     android:layout_marginTop="4dp"
                     android:ems="10"
                     android:hint="Ej. +5491133445566"
                     android:inputType="phone"
+                    android:textColor="#000000"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/textView18" />
@@ -115,8 +122,9 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:text="Género"
+                    android:textColor="#000000"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/editTextPhone" />
+                    app:layout_constraintTop_toBottomOf="@+id/etPhone" />
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilGender"
@@ -133,7 +141,8 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:hint="Seleccionar género"
-                        android:inputType="none" />
+                        android:inputType="none"
+                        android:textColor="#000000" />
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <TextView
@@ -142,6 +151,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:text="Peso inicial (kg)"
+                    android:textColor="#000000"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/tilGender" />
 
@@ -153,6 +163,7 @@
                     android:ems="10"
                     android:hint="Ej. 75.5"
                     android:inputType="numberDecimal"
+                    android:textColor="#000000"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/tvWeightLabel" />
@@ -163,6 +174,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:text="Altura (cm)"
+                    android:textColor="#000000"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/etInitialWeight" />
 
@@ -174,6 +186,7 @@
                     android:ems="10"
                     android:hint="Ej. 175"
                     android:inputType="numberDecimal"
+                    android:textColor="#000000"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/tvHeightLabel" />
@@ -206,18 +219,20 @@
                     android:layout_marginStart="8dp"
                     android:fontFamily="sans-serif-black"
                     android:text="Patologías y Alergias"
+                    android:textColor="#000000"
                     app:layout_constraintBottom_toBottomOf="@+id/imageView6"
                     app:layout_constraintStart_toEndOf="@+id/imageView6"
                     app:layout_constraintTop_toTopOf="@+id/imageView6" />
 
                 <EditText
-                    android:id="@+id/editTextText5"
+                    android:id="@+id/etPathologies"
                     android:layout_width="0dp"
                     android:layout_height="44dp"
                     android:layout_marginTop="12dp"
                     android:ems="10"
                     android:hint="Buscar patología..."
                     android:inputType="text"
+                    android:textColor="#000000"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/imageView6" />
@@ -231,7 +246,7 @@
                     app:chipSpacingVertical="4dp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/editTextText5"
+                    app:layout_constraintTop_toBottomOf="@+id/etPathologies"
                     app:singleSelection="false" />
 
                 <Button
@@ -241,6 +256,7 @@
                     android:layout_marginTop="12dp"
                     android:text="+ Cargar más"
                     android:textAllCaps="false"
+                    android:textColor="#000000"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
@@ -274,18 +290,20 @@
                     android:layout_marginStart="8dp"
                     android:fontFamily="sans-serif-black"
                     android:text="Objetivo nutricional"
+                    android:textColor="#000000"
                     app:layout_constraintBottom_toBottomOf="@+id/imageView7"
                     app:layout_constraintStart_toEndOf="@+id/imageView7"
                     app:layout_constraintTop_toTopOf="@+id/imageView7" />
 
                 <EditText
-                    android:id="@+id/editTextText6"
+                    android:id="@+id/etGoal"
                     android:layout_width="0dp"
                     android:layout_height="44dp"
                     android:layout_marginTop="12dp"
                     android:ems="10"
                     android:hint="Buscar objetivo..."
                     android:inputType="text"
+                    android:textColor="#000000"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/imageView7" />
@@ -299,7 +317,7 @@
                     app:chipSpacingVertical="4dp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/editTextText6"
+                    app:layout_constraintTop_toBottomOf="@+id/etGoal"
                     app:singleSelection="true" />
 
                 <Button

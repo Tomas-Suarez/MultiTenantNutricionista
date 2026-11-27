@@ -14,7 +14,11 @@
         android:id="@+id/patientListFragment"
         android:name="com.devtomi.nutri.modules.patient.ui.PatientListFragment"
         android:label="fragment_patient_list"
-        tools:layout="@layout/fragment_patient_list" />
+        tools:layout="@layout/fragment_patient_list" >
+        <action
+            android:id="@+id/action_patientListFragment_to_addNewPatientFragment"
+            app:destination="@id/addNewPatientFragment" />
+    </fragment>
     <fragment
         android:id="@+id/filesFragment"
         android:name="com.devtomi.nutri.modules.professional.ui.FileFragment"
@@ -25,4 +29,9 @@
         android:name="com.devtomi.nutri.modules.tenant.ui.SubscriptionFragment"
         android:label="fragment_subscription"
         tools:layout="@layout/fragment_subscription" />
+    <fragment
+        android:id="@+id/addNewPatientFragment"
+        android:name="com.devtomi.nutri.modules.patient.ui.AddNewPatientFragment"
+        android:label="fragment_add_new_patient"
+        tools:layout="@layout/fragment_add_new_patient" />
 </navigation>
