@@ -58,7 +58,13 @@ public class PatientListFragment extends Fragment {
     }
 
     private void setupRecyclerView() {
-        patientAdapter = new PatientAdapter();
+        patientAdapter = new PatientAdapter(patient -> {
+            Bundle args = new Bundle();
+            args.putString("patientId", patient.getId());
+
+            Navigation.findNavController(requireView())
+                    .navigate(R.id.action_patientListFragment_to_addNewPatientFragment, args);
+        });
 
         binding.rvListPatients.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.rvListPatients.setAdapter(patientAdapter);

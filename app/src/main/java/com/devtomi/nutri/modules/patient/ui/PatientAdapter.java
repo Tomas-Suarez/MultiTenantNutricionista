@@ -4,10 +4,12 @@ import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.PopupMenu;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.devtomi.nutri.R;
 import com.devtomi.nutri.databinding.ItemPatientsBinding;
 import com.devtomi.nutri.modules.patient.Enum.EInvitationStatus;
 import com.devtomi.nutri.modules.patient.dto.response.PatientResponse;
@@ -18,7 +20,18 @@ import java.util.Locale;
 
 public class PatientAdapter extends RecyclerView.Adapter<PatientAdapter.ViewHolder> {
 
+    public interface OnPatientActionListener {
+        void onEditPatient(PatientResponse patient);
+    }
+
+
     private List<PatientResponse> patients = new ArrayList<>();
+    private final OnPatientActionListener listener;
+
+    public PatientAdapter(OnPatientActionListener listener) {
+        this.listener = listener;
+    }
+
 
     @NonNull
     @Override
@@ -63,6 +76,24 @@ public class PatientAdapter extends RecyclerView.Adapter<PatientAdapter.ViewHold
 
         bindPatientStatus(holder.binding, patient.isActive());
         bindBmiStatus(holder.binding, patient.getBmi());
+
+        holder.binding.imgBtnMore.setOnClickListener(view -> showPopupMenu(view, patient));
+    }
+
+    private void showPopupMenu(View anchorView, PatientResponse patient) {
+        PopupMenu popup = new PopupMenu(anchorView.getContext(), anchorView);
+        popup.getMenuInflater().inflate(R.menu.submenu_patient, popup.getMenu());
+
+        popup.setOnMenuItemClickListener(item -> {
+            if (item.getItemId() != R.id.action_edit_patient){
+                return false;
+            }
+
+            listener.onEditPatient(patient);
+            return true;
+        });
+
+        popup.show();
     }
 
     private String formatDateOnly(String date) {

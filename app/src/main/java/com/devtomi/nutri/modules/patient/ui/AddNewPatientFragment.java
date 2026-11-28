@@ -22,6 +22,7 @@ import com.devtomi.nutri.modules.patient.dto.request.CreatePatientDTO;
 import com.devtomi.nutri.modules.patient.dto.request.UpdatePatientDTO;
 import com.devtomi.nutri.modules.patient.dto.response.GoalResponse;
 import com.devtomi.nutri.modules.patient.dto.response.PathologyResponse;
+import com.devtomi.nutri.modules.patient.dto.response.PatientResponse;
 import com.google.android.material.chip.Chip;
 
 import java.util.ArrayList;
@@ -60,7 +61,7 @@ public class AddNewPatientFragment extends Fragment {
 
         viewModel = new ViewModelProvider(this).get(AddNewPatientViewModel.class);
 
-        //TODO: FALTA HACER EL EDIT
+        checkEditMode();
         setupGenderDropdown();
         setupPathologies();
         setupGoals();
@@ -70,6 +71,62 @@ public class AddNewPatientFragment extends Fragment {
 
         viewModel.loadPathologies();
         viewModel.loadGoals();
+    }
+
+    private void checkEditMode() {
+        if (getArguments() == null) {
+            return;
+        }
+
+        String idStr = getArguments().getString("patientId");
+        if (idStr == null || idStr.isEmpty()) {
+            return;
+        }
+
+        try {
+            editingPatientId = UUID.fromString(idStr);
+            binding.btnConfirm.setText("Guardar cambios");
+            viewModel.loadPatientById(editingPatientId);
+        } catch (IllegalArgumentException ignored) {
+            editingPatientId = null;
+        }
+    }
+
+    private void editPatientForm(PatientResponse patient) {
+        if (patient == null) {
+            return;
+        }
+
+        binding.etName.setText(patient.getFirstName());
+        binding.etLastname.setText(patient.getLastName());
+        binding.etPhone.setText(patient.getPhoneNumber());
+
+        if (patient.getInitialWeight() != null) {
+            binding.etInitialWeight.setText(String.valueOf(patient.getInitialWeight()));
+        }
+        if (patient.getHeightCm() != null) {
+            binding.etHeight.setText(String.valueOf(patient.getHeightCm()));
+        }
+
+        if ("MALE".equals(patient.getGender()) || "Masculino".equals(patient.getGender())) {
+            binding.actvGender.setText("Masculino", false);
+        } else if ("FEMALE".equals(patient.getGender()) || "Femenino".equals(patient.getGender())) {
+            binding.actvGender.setText("Femenino", false);
+        }
+
+        if (patient.getGoal() != null && patient.getGoal().getId() != null) {
+            selectedGoalId = UUID.fromString(patient.getGoal().getId());
+            renderGoalChips();
+        }
+
+        if (patient.getPathologyList() != null) {
+            selectedPathologyIds.clear();
+            patient.getPathologyList().stream()
+                    .map(PathologyResponse::getId)
+                    .map(UUID::fromString)
+                    .forEach(selectedPathologyIds::add);
+            renderPathologyChips();
+        }
     }
 
     private void setupGenderDropdown() {
@@ -210,13 +267,23 @@ public class AddNewPatientFragment extends Fragment {
         return chip;
     }
 
-    private void submitForm(){
+    private void submitForm() {
         String firstName = binding.etName.getText().toString();
         String lastName = binding.etLastname.getText().toString();
         String phone = binding.etPhone.getText().toString();
-        String gender = binding.actvGender.getText().toString();
-        Double weight = Double.valueOf(binding.etInitialWeight.getText().toString());
-        Double height = Double.valueOf(binding.etHeight.getText().toString());
+
+        String selectedGender = binding.actvGender.getText().toString();
+        String gender = "";
+        if ("Masculino".equals(selectedGender)) {
+            gender = "MALE";
+        } else if ("Femenino".equals(selectedGender)) {
+            gender = "FEMALE";
+        }
+
+        String weightStr = binding.etInitialWeight.getText().toString();
+        String heightStr = binding.etHeight.getText().toString();
+        Double weight = weightStr.isEmpty() ? null : Double.valueOf(weightStr);
+        Double height = heightStr.isEmpty() ? null : Double.valueOf(heightStr);
 
         if (editingPatientId == null) {
             CreatePatientDTO dto = new CreatePatientDTO(
@@ -235,7 +302,7 @@ public class AddNewPatientFragment extends Fragment {
         binding.btnConfirm.setOnClickListener(v -> submitForm());
     }
 
-    private void setupObservers(){
+    private void setupObservers() {
         viewModel.getPathologiesList().observe(getViewLifecycleOwner(), pathologies -> {
             allPathologies.clear();
             allPathologies.addAll(pathologies);
@@ -248,8 +315,10 @@ public class AddNewPatientFragment extends Fragment {
             filterGoals(binding.etGoal.getText().toString());
         });
 
+        viewModel.getPatientToEdit().observe(getViewLifecycleOwner(), this::editPatientForm);
+
         viewModel.getSavedPatient().observe(getViewLifecycleOwner(), patient -> {
-            Toast.makeText(requireContext(), "Paciente " + patient.getFirstName() +" "+ patient.getLastName() +" guardado!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), "Paciente " + patient.getFirstName() + " " + patient.getLastName() + " guardado!", Toast.LENGTH_SHORT).show();
             Navigation.findNavController(requireView()).popBackStack();
         });
 
