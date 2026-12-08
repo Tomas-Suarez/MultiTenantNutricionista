@@ -10,9 +10,9 @@ public class WeighingResponse {
     private Double muscleMassKg;
     private Double fatPercentage;
     private String notes;
-    private LocalDateTime weighedAt;
+    private String weighedAt;
 
-    public WeighingResponse(UUID id, UUID patientId, Double weightKg, Double muscleMassKg, Double fatPercentage, String notes, LocalDateTime weighedAt) {
+    public WeighingResponse(UUID id, UUID patientId, Double weightKg, Double muscleMassKg, Double fatPercentage, String notes, String weighedAt) {
         this.id = id;
         this.patientId = patientId;
         this.weightKg = weightKg;
@@ -73,11 +73,11 @@ public class WeighingResponse {
         this.notes = notes;
     }
 
-    public LocalDateTime getWeighedAt() {
+    public String getWeighedAt() {
         return weighedAt;
     }
 
-    public void setWeighedAt(LocalDateTime weighedAt) {
+    public void setWeighedAt(String weighedAt) {
         this.weighedAt = weighedAt;
     }
 }

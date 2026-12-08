@@ -22,6 +22,8 @@ public class PatientAdapter extends RecyclerView.Adapter<PatientAdapter.ViewHold
 
     public interface OnPatientActionListener {
         void onEditPatient(PatientResponse patient);
+        void onOpenWeighing(PatientResponse patient);
+        void onOpenDiet(PatientResponse patient);
     }
 
 
@@ -78,6 +80,7 @@ public class PatientAdapter extends RecyclerView.Adapter<PatientAdapter.ViewHold
         bindBmiStatus(holder.binding, patient.getBmi());
 
         holder.binding.imgBtnMore.setOnClickListener(view -> showPopupMenu(view, patient));
+        holder.binding.btnWeighing.setOnClickListener(view -> listener.onOpenWeighing(patient));
     }
 
     private void showPopupMenu(View anchorView, PatientResponse patient) {

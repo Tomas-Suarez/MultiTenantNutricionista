@@ -22,10 +22,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static com.devtomi.nutri.shared.constants.PaginationConstants.DEFAULT_PAGE;
+import static com.devtomi.nutri.shared.constants.PaginationConstants.SCROLL_THRESHOLD;
 
 public class PatientListFragment extends Fragment {
-
-    private static final int SCROLL_THRESHOLD = 2;
     private PatientListViewModel patientListViewModel;
     private PatientAdapter patientAdapter;
     private FragmentPatientListBinding binding;
@@ -58,12 +57,35 @@ public class PatientListFragment extends Fragment {
     }
 
     private void setupRecyclerView() {
-        patientAdapter = new PatientAdapter(patient -> {
-            Bundle args = new Bundle();
-            args.putString("patientId", patient.getId());
+        patientAdapter = new PatientAdapter(new PatientAdapter.OnPatientActionListener() {
+            @Override
+            public void onEditPatient(PatientResponse patient) {
+                Bundle args = new Bundle();
+                args.putString("patientId", patient.getId());
 
-            Navigation.findNavController(requireView())
-                    .navigate(R.id.action_patientListFragment_to_addNewPatientFragment, args);
+                Navigation.findNavController(requireView())
+                        .navigate(R.id.action_patientListFragment_to_addNewPatientFragment, args);
+            }
+
+            @Override
+            public void onOpenWeighing(PatientResponse patient) {
+                Bundle args = new Bundle();
+                args.putString("patientId", patient.getId());
+                args.putString("fullName", patient.getFirstName() + " " + patient.getLastName());
+                args.putDouble("heightCm", patient.getHeightCm());
+                args.putDouble("initialWeight", patient.getInitialWeight());
+                args.putString("goalName", patient.getGoal().getName());
+
+                Navigation.findNavController(requireView())
+                        .navigate(R.id.action_patientListFragment_to_weighingFragment, args);
+            }
+
+            @Override
+            public void onOpenDiet(PatientResponse patient) {
+                Bundle args = new Bundle();
+                args.putString("patientId", patient.getId());
+                //TODO: Luego lo hago
+            }
         });
 
         binding.rvListPatients.setLayoutManager(new LinearLayoutManager(requireContext()));
@@ -74,16 +96,12 @@ public class PatientListFragment extends Fragment {
             public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
                 super.onScrolled(recyclerView, dx, dy);
 
-                if(dy <= 0){
+                if (dy <= 0) {
                     return;
                 }
 
                 LinearLayoutManager layoutManager =
                         (LinearLayoutManager) recyclerView.getLayoutManager();
-
-                if (layoutManager == null) {
-                    return;
-                }
 
                 int lastVisibleItem = layoutManager.findLastVisibleItemPosition();
                 int totalItems = layoutManager.getItemCount();

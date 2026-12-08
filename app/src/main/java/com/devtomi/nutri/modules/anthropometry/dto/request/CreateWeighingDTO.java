@@ -1,6 +1,5 @@
 package com.devtomi.nutri.modules.anthropometry.dto.request;
 
-import java.time.LocalDateTime;
 import java.util.UUID;
 
 public class CreateWeighingDTO {
@@ -9,9 +8,9 @@ public class CreateWeighingDTO {
     private Double muscleMassKg;
     private Double fatPercentage;
     private String notes;
-    private LocalDateTime weighedAt;
+    private String weighedAt;
 
-    public CreateWeighingDTO(UUID patientId, Double weightKg, Double muscleMassKg, Double fatPercentage, String notes, LocalDateTime weighedAt) {
+    public CreateWeighingDTO(UUID patientId, Double weightKg, Double muscleMassKg, Double fatPercentage, String notes, String weighedAt) {
         this.patientId = patientId;
         this.weightKg = weightKg;
         this.muscleMassKg = muscleMassKg;
@@ -63,11 +62,11 @@ public class CreateWeighingDTO {
         this.notes = notes;
     }
 
-    public LocalDateTime getWeighedAt() {
+    public String getWeighedAt() {
         return weighedAt;
     }
 
-    public void setWeighedAt(LocalDateTime weighedAt) {
+    public void setWeighedAt(String weighedAt) {
         this.weighedAt = weighedAt;
     }
 }

@@ -4,36 +4,37 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginHorizontal="8dp"
-    android:layout_marginVertical="5dp"
-    app:cardCornerRadius="12dp"
-    app:cardElevation="3dp"
+    android:layout_marginHorizontal="6dp"
+    android:layout_marginVertical="3dp"
+    app:cardCornerRadius="10dp"
+    app:cardElevation="2dp"
     app:cardBackgroundColor="#FFFFFF">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="16dp">
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="8dp">
 
         <TextView
-            android:id="@+id/textView27"
+            android:id="@+id/tvDateWeighing"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="10/09/2026"
             android:textColor="#777777"
-            android:textSize="14sp"
+            android:textSize="13sp"
             android:fontFamily="sans-serif-medium"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent" />
 
         <TextView
-            android:id="@+id/textView37"
+            android:id="@+id/tvWeighingNow"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="120.10"
             android:textColor="#26374A"
-            android:textSize="22sp"
+            android:textSize="17sp"
             android:fontFamily="sans-serif-black"
             android:layout_marginEnd="4dp"
             app:layout_constraintEnd_toStartOf="@id/textView38"
@@ -46,21 +47,21 @@
             android:layout_height="wrap_content"
             android:text="Kg"
             android:textColor="#777777"
-            android:textSize="14sp"
+            android:textSize="12sp"
             android:fontFamily="sans-serif-medium"
-            android:layout_marginEnd="12dp"
+            android:layout_marginEnd="8dp"
             app:layout_constraintEnd_toStartOf="@id/btnDelete"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent" />
 
         <ImageButton
             android:id="@+id/btnDelete"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:src="@drawable/close_icon"
             android:contentDescription="Eliminar pesaje"
-            android:padding="7dp"
+            android:padding="6dp"
             app:tint="#D9534F"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"

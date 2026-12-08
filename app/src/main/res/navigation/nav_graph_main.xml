@@ -18,6 +18,9 @@
         <action
             android:id="@+id/action_patientListFragment_to_addNewPatientFragment"
             app:destination="@id/addNewPatientFragment" />
+        <action
+            android:id="@+id/action_patientListFragment_to_weighingFragment"
+            app:destination="@id/weighingFragment" />
     </fragment>
     <fragment
         android:id="@+id/filesFragment"
@@ -34,4 +37,9 @@
         android:name="com.devtomi.nutri.modules.patient.ui.AddNewPatientFragment"
         android:label="fragment_add_new_patient"
         tools:layout="@layout/fragment_add_new_patient" />
+    <fragment
+        android:id="@+id/weighingFragment"
+        android:name="com.devtomi.nutri.modules.anthropometry.ui.WeighingFragment"
+        android:label="fragment_weighing"
+        tools:layout="@layout/fragment_weighing" />
 </navigation>

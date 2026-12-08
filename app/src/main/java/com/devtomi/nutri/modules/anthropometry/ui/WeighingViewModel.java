@@ -53,12 +53,12 @@ public class WeighingViewModel extends AndroidViewModel {
         return errorResult;
     }
 
-    public void getWeighingsByPatient(UUID patientId) {
+    public void getWeighingsByPatient(UUID patientId, int page) {
         this.currentPatientId = patientId;
-        this.currentPage = PaginationConstants.DEFAULT_PAGE;
+        this.currentPage = page;
         this.isLastPage = false;
         this.hasLoadedInitialPage = false;
-        loadWeighings(currentPage, false);
+        loadWeighings(page, false);
     }
 
     public void loadNextPage() {
@@ -119,6 +119,15 @@ public class WeighingViewModel extends AndroidViewModel {
     }
 
     public void createWeighing(CreateWeighingDTO dto) {
+        if (dto == null) {
+            errorResult.setValue("Datos del pesaje no válidos");
+            return;
+        }
+
+        if (!validateFields(dto.getWeightKg())) {
+            return;
+        }
+
         apiService.createWeighing(dto).enqueue(new Callback<WeighingResponse>() {
             @Override
             public void onResponse(@NonNull Call<WeighingResponse> call,
@@ -136,5 +145,15 @@ public class WeighingViewModel extends AndroidViewModel {
                 errorResult.setValue("Error de conexión: " + throwable.getMessage());
             }
         });
+    }
+
+    private boolean validateFields(Double weightKg) {
+
+        if (weightKg == null || weightKg <= 0) {
+            errorResult.setValue("Ingresa un peso válido mayor a 0");
+            return false;
+        }
+
+        return true;
     }
 }
